@@ -1,3 +1,9 @@
+Current typesetting, 17 pages
+paper.pdf SHA-256  20a1e63d9abe145d3a041b47b9292c22197cbf9243cf727448fbdf37b3f796f6
+paper.tex SHA-256  cc7c5de9a3ae5bb21d752a70f5ce521730231687edba4a12ca05f5fe48473c83
+
+Original replication record for commit e8675927d5cbd2188ceed59a0bb8c5cbe61917fb
+
 Replication record, December 18, 2026
 Mortgage size selection within origination months · Version 1.0
 CPython 3.12.14, NumPy 2.3.5, SciPy 1.18.1, Windows x64.

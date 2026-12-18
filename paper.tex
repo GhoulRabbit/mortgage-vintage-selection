@@ -1,14 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
 \usepackage{microtype,needspace,booktabs,tikz}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
 \renewcommand{\topfraction}{.92}
 \renewcommand{\bottomfraction}{.82}
 \renewcommand{\floatpagefraction}{.84}
@@ -18,9 +15,6 @@
 \setlength{\floatsep}{15bp}
 \setlength{\intextsep}{15bp}
 \setlength{\textfloatsep}{17bp}
-\widowpenalty=10000
-\clubpenalty=5000
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \makeatletter
 \newcommand{\tabinput}[1]{\@@input #1 }
 \makeatother
@@ -34,14 +28,19 @@
 \newcommand{\pos}[1]{\left[#1\right]_{+}}
 \newcommand{\rep}{\href{https://github.com/GhoulRabbit/mortgage-vintage-selection/tree/v1.0}{replication archive}}
 \hypersetup{pdftitle={Mortgage size selection within origination months},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Mortgage size selection within\\origination months\par}
-\vspace{5pt}{\large Zirun Nie\par}
-Qiuzhen College, Tsinghua University\par
-18 December 2026 \quad Version 1.0
+{\fontsize{19bp}{23bp}\selectfont\bfseries Mortgage size selection within origination months\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 18 December 2026
 \end{center}
-
 \noindent\textbf{Abstract.}
 An aging mortgage pool can contain smaller loans even when size has no relation to survival within an origination month. How much of the composition of the US stock can this explanation accommodate? At the end of 2021, assigning surviving loans their own origination month's mean face amount would have added at least \$271.26 billion to the original principal of active loans in the expanded National Mortgage Database sample. Using separate means for each Census division and month still gives at least \$40.79 billion. These are lower bounds on different quantities. The second depends on the precision of reported ages. We obtain the bounds by pricing the age margins of the stock and allowing each vintage to choose its exit dates. A two-state recursion measures sensitivity to upward revisions in survivor counts. Two integer loan histories consistent with the national aggregates give opposite signs for the change in selection over 2020--21. The survivor stock reveals a size difference that the timing of exits alone would obscure.
 
