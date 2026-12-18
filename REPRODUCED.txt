@@ -1,0 +1,56 @@
+Replication record, December 18, 2026
+Mortgage size selection within origination months · Version 1.0
+CPython 3.12.14, NumPy 2.3.5, SciPy 1.18.1, Windows x64.
+The optimizer was used for discovery. The arithmetic checker and the
+independent audit of the examples run with only the standard library.
+
+Both agency archives were downloaded again and matched their SHA-256
+digests. Independent extraction matched 3,360 monthly rows and 520
+quarterly rows. No observations were obtained by scraping user accounts.
+
+The clean run began with copies of code/ and data/ and no results directory.
+Every discovery and verification step ran in a fresh Python process.
+All 8 results files reproduced byte for byte.
+377 lower bounds matched exactly.
+5,460 short score paths and fee choices passed exhaustive comparison.
+20 integer sample histories passed the audit at all 52 report dates.
+The simple age proof gives 49,621,800,000 US dollars.
+The largest absolute discrepancy between an optimization guide and a
+certificate was under 21 US dollars before any display rounding.
+The paper uses the certified values.
+114 numerical table entries and 26 coordinates were checked against
+computed outputs. The chart coordinates are within 0.001 billion USD.
+
+The sample histories are examples for the explicitly selected inputs.
+The national and division panels are checked separately. These are
+accounting bounds and do not identify a cause of mortgage termination.
+FHFA and NMDB are federally registered trademarks of the Federal Housing
+Finance Agency. This is independent research with no agency endorsement.
+
+SHA-256 of the other files in this version
+2b4a36b3152af89c2af116c71c13e3d20ee2acb0c8cbc4b468d8e2d388727ae0  .gitattributes
+0f835a225c41b1870fd267f33e7fa8b12e3635497c4a1a0f83cdc2e8d5723063  CITATION.cff
+1fff97a92721f1870953511219275adb00657f4dbfc6a57b9bdd80301a5b42a9  README.md
+3b479f15d937c3ee99a8ed2909d0dfb065f644aa4e0e92b9cb1d6bd1a31220bf  REPLICATION.md
+59d20bba45239b8809550a5412908e47dcd6694304e641caeb9d33c677449b00  code/extract.py
+70b34816c9fde95e39ec71281283ae36fd6a519867bf9061857b991f6c64bd4d  code/line.py
+741c4d14e765ab712005a488ba8a82af167a6abeda2aa6334e0dbb3272fedfd7  code/model.py
+c09591208d4c47f3cc49047d058981a093f53f2e0d1af866b517a09cae020d07  code/report.py
+5b42ca8a18f180520dad17ae4edf068e02978adfd46d5049cbaec86035e66081  code/solve.py
+25fcf84982944737d8f0fbdaa9e1bb9f52028433b4ee0345a9ca64102d7d0a9d  code/verify.py
+ae1cb4a970be7bdb1b22763bbd448614dafc8ab30ed4e58aed2d1e89d1694afe  code/witness.py
+66b51990f1330f0472660a08549ad4b38439003eb7ace822151952e3b56697d9  data/origins.csv
+86ad35433154ad0e64d1edff7439bcbe62afcf01392d3554a5797ea558fe04c9  data/sources.json
+954d47957c95c1108fcda8c5110911bd9568f16a8e5b2b54fbafa8e09473c0d3  data/stocks.csv
+ef5216923b00a0a87694874cf061ca6e8d3b00369e4cc6408a36db50ee9121af  index.html
+c078e7de85d720da81a8f8e5ee14bf9d6add41f550eeb90d9b2136c77fd9a68b  paper.pdf
+2a1a2df68031a97c48cb763261ec9600d1e4f04fc7687f5af502f825cb83a52c  paper.tex
+baed89d1b74d610e893ad8c92eb0e0c248c91889af89d85f92fc6ac1c1741a46  requirements.txt
+5735745229e52d1bec508ffe321208b162ebc38d526fd71d9219b5ab5aa951dc  results/bounds.csv
+cfb8236daed967966a508125949cc7201dc0022c8a3374eb8ebdaa255b3c9a0c  results/certificates.json
+88dc91021164f06df452edee1509e789a4a7ba4bb6e81048cbbca65596d234c9  results/examples.csv
+b33bff1f3b5bd233be8bf5310defee79389cb68cca8d7009fa2ed016424cbfd5  results/geography.csv
+e2a6fef6e92fb9e49e470ab8b7ff9801bede6a20931e3163d2f15174889b0b46  results/histories.json
+042a60d8b0763217fe3548626d56c8d9fa218acb784bbac3b10e28481c0190ef  results/increases.csv
+7b43b0cd1aa7f50f7eb56b3c1651b18b7d5e1644ced396c18437dc9835e2d644  results/scale.csv
+f8f10a2765aadfaafdaad5b31436763c5b217e7da0f4f8396a2d88fbc5bb4187  results/year_ends.csv

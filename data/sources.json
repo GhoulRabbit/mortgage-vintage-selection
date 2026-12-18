@@ -1,0 +1,20 @@
+{
+  "origins": {
+    "url": "https://www.fhfa.gov/document/d/nmdb/nmdb-new-mortgage-statistics-national-census-areas-monthly.zip",
+    "member": "nmdb-new-mortgage-statistics-national-census-areas-monthly.csv",
+    "archive_sha256": "db739dee8ce60b8cd9e33a670d742039b590e159bcb25aa62ea15e131c80f174",
+    "bytes": 80144968,
+    "release": "2026-09-30",
+    "accessed": "2026-12-18",
+    "table_sha256": "66b51990f1330f0472660a08549ad4b38439003eb7ace822151952e3b56697d9"
+  },
+  "stocks": {
+    "url": "https://www.fhfa.gov/document/d/nmdb/nmdb-outstanding-mortgage-statistics-national-census-areas-quarterly.zip",
+    "member": "nmdb-outstanding-mortgage-statistics-national-census-areas-quarterly.csv",
+    "archive_sha256": "7f945ee4ad00ebfd3b8459b84319a86b7918eaa3ecf7954dc287bd5c3ab75bce",
+    "bytes": 921591,
+    "release": "2026-09-30",
+    "accessed": "2026-12-18",
+    "table_sha256": "954d47957c95c1108fcda8c5110911bd9568f16a8e5b2b54fbafa8e09473c0d3"
+  }
+}

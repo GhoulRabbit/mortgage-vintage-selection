@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mortgage size selection within origination months · Zirun Nie</title>
+<meta name="description" content="Do large mortgages leave first? Bounds on within-vintage size sorting from FHFA National Mortgage Database aggregate stocks, by month and Census division.">
+<meta name="citation_title" content="Mortgage size selection within origination months">
+<meta name="citation_author" content="Nie, Zirun">
+<meta name="citation_publication_date" content="2026/12/18">
+<meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/mortgage-vintage-selection/paper.pdf">
+<link rel="canonical" href="https://ghoulrabbit.github.io/mortgage-vintage-selection/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","author":{"@type":"Person","name":"Zirun Nie"},"headline":"Mortgage size selection within origination months","datePublished":"2026-12-18","version":"1.0","url":"https://ghoulrabbit.github.io/mortgage-vintage-selection/","encoding":{"@type":"MediaObject","contentUrl":"https://ghoulrabbit.github.io/mortgage-vintage-selection/paper.pdf","encodingFormat":"application/pdf"}}</script>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112f34;--accent:#075f5c;--sub:#4b6266;--rule:#c2d2d1;--paper:#fffefa;--mist:#edf4f1;--brick:#964127}
+body{background:var(--paper);color:var(--ink);margin:0;font:1.1rem/1.59 system-ui,-apple-system,"Segoe UI",sans-serif}
+main,footer{max-width:56rem;margin:auto;padding:2.8rem 1.65rem 0}
+header{padding:0 0 2rem}
+h1,h2,blockquote,.metric{font-family:Charter,Georgia,"Times New Roman",serif;font-weight:500;line-height:1.12;letter-spacing:-.023em;margin:.6rem 0}
+h1{font-size:clamp(2.2rem,6.3vw,4.8rem);max-width:20ch}h2{font-size:clamp(1.65rem,3vw,2.35rem)}
+p{max-width:74ch;margin:.75rem 0 1.1rem}
+a{color:var(--accent);text-underline-offset:.22em}
+.supra,.small,footer{font-size:.91rem;color:var(--sub)}
+.supra{font-weight:650;letter-spacing:.08em;text-transform:uppercase}
+.row,nav{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap;align-items:center}
+nav{justify-content:flex-start;gap:1.3rem;margin-top:1.5rem}
+nav a{font-size:1rem;font-weight:550}nav a:first-child{color:white;background:var(--ink);text-decoration:none;padding:.62rem 1.1rem;border-radius:.22rem}
+section{padding:1.4rem 0 1.85rem;border-top:1px solid var(--rule)}
+.feature{padding:1rem 0 1.75rem}
+.switches{display:flex;flex-wrap:wrap;gap:.55rem;margin:1.35rem 0}
+button{cursor:pointer;border-radius:.25rem;padding:.55rem .8rem;color:var(--ink);background:var(--paper);border:1px solid #8ca9a5;font:inherit;font-size:.93rem}
+button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:hover{outline:1px solid var(--accent)}
+.values{font-variant-numeric:tabular-nums;display:grid;grid-template-columns:1fr 1fr;gap:1.8rem}
+.values>div{border-top:2px solid var(--ink);padding:.8rem 0}
+.metric{font-size:clamp(1.8rem,4vw,3rem);display:block}
+#note{margin:.25rem 0 0}
+.mix{margin-top:1.4rem;display:grid;grid-template-columns:minmax(12rem,1fr) minmax(12rem,1fr);gap:2.5rem}
+.mix h3{font-size:1.08rem;font-weight:600;margin:0 0 .75rem}
+.bar{height:.84rem;background:var(--mist);margin:.32rem 0 .82rem}
+.bar i{height:100%;background:var(--accent);display:block}
+.bar.large i{background:repeating-linear-gradient(130deg,var(--brick),var(--brick) 4px,#fcf5eb 4px,#fcf5eb 5px)}
+.under{font-size:.92rem;color:var(--sub);margin-top:.85rem}
+.calc{background:var(--mist);border-radius:.3rem;padding:1.35rem 1.55rem;margin:1.4rem 0}
+label{font-weight:600}
+input[type=range]{width:100%;display:block;margin:1.4rem 0 .4rem;accent-color:var(--accent)}
+output{font-variant-numeric:tabular-nums}
+blockquote{font-size:1.5rem;margin:1rem 0}
+code{font-size:.94rem;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);padding-top:1.1rem;padding-bottom:2.6rem}
+@media(max-width:540px){main,footer{padding-left:1.15rem;padding-right:1.15rem}.values{gap:.8rem}.mix{grid-template-columns:1fr;gap:1.6rem}nav{gap:1rem}.calc{padding:1.05rem}.row{gap:.55rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="row supra"><span>Financial research</span><span>18 December 2026 &nbsp; · &nbsp; v1.0</span></div>
+<h1>Mortgage size selection within origination months</h1>
+<p>Zirun Nie &nbsp;·&nbsp; Qiuzhen College, Tsinghua University</p>
+<p>Do larger mortgages leave the pool sooner? A loan that is still active carries its full initial size in one public table, even after years of repayments. This lets us test for size selection without individual records.</p>
+<nav aria-label="Paper"><a href="paper.pdf">Read the paper</a><a href="https://github.com/GhoulRabbit/mortgage-vintage-selection/tree/v1.0">Data and code</a><a href="REPLICATION.md">Replication guide</a></nav>
+</header>
+<section>
+<h2>What did the remaining loans look like?</h2>
+<p>Replace each surviving loan’s original principal with the mean of its origination cohort. Keep the number of survivors from every cohort fixed. How much would this raise total principal in the expanded sample at the end of 2021?</p>
+<div class="switches" aria-label="Reports used" role="group">
+<button type="button" data-set="single" aria-pressed="false">End of 2021 only</button>
+<button type="button" data-set="years" aria-pressed="false">Year-end reports</button>
+<button type="button" data-set="quarters" aria-pressed="true">Quarterly reports</button>
+</div>
+<div class="values" aria-live="polite">
+<div><span class="small">National months</span><output class="metric" id="usa">$271.26 bn</output></div>
+<div><span class="small">Months within nine divisions</span><output class="metric" id="divisions">$40.79 bn</output></div>
+</div>
+<p id="note" class="under">Lower bounds. A cohort may lose loans between reports. A later count can never exceed an earlier count for that cohort.</p>
+<p class="small">The columns compare different cohort definitions. Subtracting their bounds would not measure a geographic effect. The baseline allows one month of age uncertainty plus half a reporting unit of rounding.</p>
+</section>
+<section>
+<h2>When did the difference arise?</h2>
+<p>Two constructed histories fit all 52 national quarterly reports used in the study. Look at just the loans originated in July 2016. Each history has 16,700 loans of each size still active in December 2019, before sample expansion. Here is what remains two years later.</p>
+<div class="mix">
+<div>
+<h3>History A</h3>
+<div class="row small"><span>$123,096.56</span><span>4,173 left</span></div><div class="bar"><i style="width:24.988%"></i></div>
+<div class="row small"><span>$369,289.67</span><span>10,648 left</span></div><div class="bar large"><i style="width:63.761%"></i></div>
+<div class="under">Across all months, the gap falls by $81.30 billion.</div>
+</div>
+<div>
+<h3>History B</h3>
+<div class="row small"><span>$123,096.56</span><span>16,700 left</span></div><div class="bar"><i style="width:100%"></i></div>
+<div class="row small"><span>$369,289.67</span><span>729 left</span></div><div class="bar large"><i style="width:4.365%"></i></div>
+<div class="under">Across all months, the gap rises by $723.72 billion.</div>
+</div>
+</div>
+<p class="under">These are synthetic loan counts. Both histories start with the same loans. The public margins admit opposite signs for selection during 2020–21.</p>
+</section>
+<section>
+<h2>What if older vintages gain loans?</h2>
+<p>Allow previously recorded cohorts to increase between observations, as might happen after late reporting. Each positive change uses up part of the allowance. The same loan can contribute more than once.</p>
+<div class="calc">
+<div class="row"><label for="rises">Total upward count allowed</label><output id="amount" for="rises">1,000,000</output></div>
+<input id="rises" type="range" min="0" max="2500000" step="1000" value="1000000">
+<div class="row small"><span>0</span><span>2.5 million</span></div>
+<div class="small">Certified lower bound across the nine divisions</div>
+<output class="metric" for="rises" id="gap" aria-live="polite">$9.10 bn</output>
+<p id="meaning" class="small">The bound remains positive.</p>
+</div>
+<p class="small">This takes the best of seven penalty calculations and the single-date bound, adding the no-increase result at zero. At least 1,757,982 expanded upward count units are necessary to erase the positive sign in the baseline calculation. Actual late reporting is unknown.</p>
+</section>
+<section>
+<h2>Check the arithmetic</h2>
+<p>A simple line in age alone gives a national lower bound of $49.6218 billion. <a href="code/line.py">Recreate it</a> from the two input tables without an optimizer. The full release contains <a href="results/bounds.csv">sensitivity tests</a>, <a href="results/examples.csv">constructed histories</a> and <a href="REPRODUCED.txt">verification results</a>. The underlying <a href="https://www.fhfa.gov/data/nmdb">agency data</a> cover several modes of mortgage termination, including prepayment and maturity.</p>
+<p lang="zh-Hans">大额房贷会更早退出吗？按放款月份和美国人口普查分区分别比较，2021 年末仍在存续的贷款，其初始本金合计比各批次均值推算的金额至少低 407.9 亿美元。把贷款年龄误差放宽至两个月，分区加总后的下界降到零以下。这里衡量初始贷款金额，提前还款、卖房、到期等退出原因仍混在一起。</p>
+<h2>Citation</h2>
+<p>Nie, Zirun (2026). <i>Mortgage size selection within origination months</i>. Version 1.0, 18 December. <a href="https://github.com/GhoulRabbit/mortgage-vintage-selection/tree/v1.0">Versioned preprint</a>.</p>
+</section>
+</main>
+<footer>
+<p>Astra, an OpenAI Codex assistant, developed the research question, mathematics and examples, processed the public data, wrote and ran the software, and drafted the paper. The author initiated the research program.</p>
+<p>FHFA and NMDB are federally registered trademarks of the Federal Housing Finance Agency. This is independent research with no agency affiliation or endorsement.</p>
+</footer>
+<script id="calc">
+'use strict';
+const prices=[[2500, "27906291766070655459"], [5000, "84795995066097737102"], [7500, "131848643084283187267"], [10000, "174747366638484240571"], [15000, "241049966587990619437"], [20000, "286896307999509064205"], [30000, "347775995618505192971"]];
+const results={"quarters": ["2712654338745385780632", "407955267214754722924"], "years": ["2530908552749267145397", "224305483386498540840"], "single": ["2268110848251230710543", "-44270347148569455496"]};
+const byId=id=>document.getElementById(id);
+const buttons=Array.from(document.querySelectorAll('button[data-set]'));
+const notes={
+  single:'The national lower bound is positive. With local means this single report leaves the sign open.',
+  years:'Adding prior December counts forces a positive lower bound even after allowing separate division means.',
+  quarters:'Earlier quarterly counts constrain which loans can still be active. Each cohort can lose loans, but it cannot gain them in this calculation.'
+};
+// Units in the tables are 10^-10 dollars per integer tick.
+function floorCents(n,d){return n>=0n?n/d:-((-n+d-1n)/d)}
+function money(ticks){
+  const scaled=floorCents(ticks,100000000000000000n);
+  const val=scaled<0n?-scaled:scaled;
+  return (scaled<0n?'−':'')+'$'+(val/100n).toString()+'.'+(val%100n).toString().padStart(2,'0')+' bn';
+}
+function select(key){
+  for(const b of buttons)b.setAttribute('aria-pressed',String(key===b.dataset.set));
+  byId('usa').textContent=money(BigInt(results[key][0]));
+  byId('divisions').textContent=money(BigInt(results[key][1]));
+  byId('note').textContent='Lower bounds. '+notes[key];
+}
+function envelope(r){
+  let best=BigInt(results[r===0?'quarters':'single'][1]);
+  for(const [rate,v] of prices){
+    const claim=BigInt(v)-BigInt(rate)*BigInt(r)*10000000000n;
+    if(claim>best)best=claim;
+  }
+  return best;
+}
+function slide(){
+  const r=Number(byId('rises').value);
+  const b=envelope(r);
+  byId('amount').textContent=r.toLocaleString('en-US');
+  byId('gap').textContent=money(b);
+  byId('meaning').textContent=b>0n?'The bound remains positive.':'The sign is open. A negative lower bound does not establish a reversal.';
+}
+for(const b of buttons)b.addEventListener('click',()=>select(b.dataset.set));
+byId('rises').addEventListener('input',slide);
+select('quarters');
+slide();
+</script>
+</body>
+</html>

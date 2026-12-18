@@ -1,0 +1,550 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype,needspace,booktabs,tikz}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\renewcommand{\topfraction}{.92}
+\renewcommand{\bottomfraction}{.82}
+\renewcommand{\floatpagefraction}{.84}
+\renewcommand{\textfraction}{.08}
+\setlength{\abovecaptionskip}{8bp}
+\setlength{\belowcaptionskip}{5bp}
+\setlength{\floatsep}{15bp}
+\setlength{\intextsep}{15bp}
+\setlength{\textfloatsep}{17bp}
+\widowpenalty=10000
+\clubpenalty=5000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\makeatletter
+\newcommand{\tabinput}[1]{\@@input #1 }
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Ind}{\mathbf{1}}
+\newcommand{\core}{\mathcal C}
+\newcommand{\R}{\mathbb{R}}\newcommand{\E}{\mathbb{E}}
+\newcommand{\pos}[1]{\left[#1\right]_{+}}
+\newcommand{\rep}{\href{https://github.com/GhoulRabbit/mortgage-vintage-selection/tree/v1.0}{replication archive}}
+\hypersetup{pdftitle={Mortgage size selection within origination months},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Mortgage size selection within\\origination months\par}
+\vspace{5pt}{\large Zirun Nie\par}
+Qiuzhen College, Tsinghua University\par
+18 December 2026 \quad Version 1.0
+\end{center}
+
+\noindent\textbf{Abstract.}
+An aging mortgage pool can contain smaller loans even when size has no relation to survival within an origination month. How much of the composition of the US stock can this explanation accommodate? At the end of 2021, assigning surviving loans their own origination month's mean face amount would have added at least \$271.26 billion to the original principal of active loans in the expanded National Mortgage Database sample. Using separate means for each Census division and month still gives at least \$40.79 billion. These are lower bounds on different quantities. The second depends on the precision of reported ages. We obtain the bounds by pricing the age margins of the stock and allowing each vintage to choose its exit dates. A two-state recursion measures sensitivity to upward revisions in survivor counts. Two integer loan histories consistent with the national aggregates give opposite signs for the change in selection over 2020--21. The survivor stock reveals a size difference that the timing of exits alone would obscure.
+
+\section{An accounting question about survivors}\label{sec:question}
+
+Consider two origination months. Each produced one hundred mortgages. The earlier loans averaged \$200,000 at origination and the later ones \$400,000. A report now lists one hundred active loans with \$24 million in original principal. Eighty survivors from the early month and twenty from the late month can account for the whole amount, with each group retaining its own mean. If one knew that at most sixty of the old loans remained, that explanation would fail. At the original means, the loans still on the books would carry at least \$28 million. At least \$4 million would have to come out of the total through selection \emph{within} months.
+
+The US reports used here give neither of those survivor counts. They give a mean age, four broad age shares and earlier observations of the same stock. A loan with a small original balance counts once in a published headcount, just as a large one does. It carries less weight in the sum of original balances. We use the difference between the two measures to answer a question about original size without observing individual loan histories.
+
+It matters which sum one uses. A borrower who has amortized half a thirty-year loan still contributes the full amount borrowed to the series we study. The loan's entire contribution disappears on termination. A refinance terminates one loan and creates another. Sale, maturity and adverse termination can remove loans too. The data distinguish the original dollars attached to active loans from the dollars still owed. This permits an accounting test with no amortization schedule.
+
+\subsection{What would be surprising?}
+
+A fixed cost of refinancing is easier to recover on a large balance. Brevoort \cite{brevoort} studies the constraints facing low-balance borrowers using individual records and documents differences in prepayment over periods including 2020. Bednarek and coauthors \cite{fannie} explain how slow prepayment enters the premium on low-balance pools. Sadhwani, Giesecke and Sirignano \cite{sadhwani} distinguish the predictive roles of current and original balances. A history of interest rates also affects who still has an incentive to refinance \cite{berger}. These mechanisms make size sorting plausible.
+
+The question here is how much evidence remains after the loan identifiers and the cross-tabulation of age with original principal are removed. A strong empirical relationship in a loan-level sample could leave no detectable trace in the aggregate releases. An accounting bound in the other direction covers all modes of termination together. It leaves the behavioral explanation open.
+
+There are two distinct obstacles. First, the missing count from each origination month can be chosen to put survivors in inexpensive vintages. We let this choice work against the proposed finding. Second, a low balance today can reflect selection long before a refinancing wave. We construct separate histories with the same published national inputs in which the selection accumulated during 2020--21 has opposite signs. The constructions keep the sizes at origination fixed across the two histories.
+
+\subsection{Relation to work on incomplete data}
+
+Linear restrictions on unobserved masses are standard in partial identification. Torgovitsky \cite{torg} gives a general approach using extensions of subdistributions. Our restrictions come from persistence of individual loans, the calendar movement of age bands and a second measure of the same stock. We exploit the order of time to reduce a bound on the full history to a price calculation for each vintage. This yields a short certificate even when the loan counts used to find it have thousands of unknown entries. The same calculation prices violations of persistence. We distinguish equality for the stated count relaxation from the one-sided conclusions for mortgage records throughout.
+
+\section{Two measures of the active stock}\label{sec:stock}
+
+Let \(v\) designate an origination month, or a pair consisting of a month and a Census division. Work in one geography first. There are \(n_v\) originations with original principal \(V_v\) and mean \(\mu_v=V_v/n_v\). Let \(x_{vt}\) be the number active at observation date \(t\), and let \(A_{vt}\) be their total \emph{original} principal. All counts and dollar amounts include the sampling expansion. We study
+\begin{equation}\label{eq:gap}
+ D_t=\sum_{v\geq v_0}(\mu_vx_{vt}-A_{vt})
+     =\sum_{v\geq v_0}V_v(p_{vt}-q_{vt}),\qquad
+ p_{vt}=\frac{x_{vt}}{n_v},\quad q_{vt}=\frac{A_{vt}}{V_v},
+\end{equation}
+where \(v_0\) is January 1998 and future vintages are omitted. The two fractions are survival rates of loans and of original face dollars. In particular, \(D_t\) can be positive with some negative summands. A dollar of this gap measures the change under a replacement of sizes by cohort means, with the actual survivor counts held fixed. It is neither lost wealth nor principal forgiven.
+
+The published stock has \(N_t\) loans with total original principal \(A_t\). For loans predating the monthly data use a separate bucket \(o\). Since \(A_{ot}\geq0\),
+\begin{equation}\label{eq:elder}
+ D_t=\sum_{v\geq v_0}\mu_vx_{vt}-A_t+A_{ot}
+ \ \geq\ \sum_{v\geq v_0}\mu_vx_{vt}-A_t .
+\end{equation}
+Thus the calculation charges the observed cohorts for every dollar of the legacy loans while allowing those loans to supply headcount. There is no assumed maturity cutoff. If an active loan has immutable original principal and can exit once, then
+\begin{equation}\label{eq:exit}
+ D_t-D_s=\sum_{v\geq v_0}\ \sum_{i\in E_v(s,t]}(w_i-\mu_v).
+\end{equation}
+Here \(w_i\) is loan \(i\)'s initial principal and \(E_v(s,t]\) consists of exits in that interval, including exits from loans originated after \(s\). For an existing vintage, subtract the two summands in \eqref{eq:gap}. For a newly arriving vintage, use \(n_v\mu_v-V_v=0\) at entry. This proves \eqref{eq:exit} and explains why its sign is a separate question.
+
+\subsection{Data and maintained accounting conditions}
+
+The Federal Housing Finance Agency's September 30, 2026 release \cite{fhfa,dict} covers new loans through December 2025 and outstanding loans through June 2026. We stop both series in December 2025. The extract contains 336 monthly origination and 52 quarterly stock observations in each of ten panels, the United States and nine Census divisions. The first stock date is March 2013. We select \texttt{All Mortgages} and \texttt{VALUE1}. The agency describes a five percent sample of closed-end first-lien residential mortgages and a count expansion of twenty per record. Its technical notes discuss gaps in coverage of investor and manufactured-home lending. The bounds refer to the expanded records as tabulated.
+
+\begin{table}[ht]
+\centering
+\caption{Inputs and baseline half-widths in the original release units}\label{tab:inputs}
+\begin{tabular}{llr}
+\toprule
+Series & Unit & Half-width\\
+\midrule
+\multicolumn{3}{l}{New loans by month}\\
+\texttt{TOT\_ORIG} & Thousand loans & 0.5\\
+\texttt{TOT\_LOANAMT} & Million dollars & 0.5\\
+\texttt{AVE\_LOANAMT} & Thousand dollars & 0.5\\
+\addlinespace
+\multicolumn{3}{l}{Active loans at quarter-end}\\
+\texttt{TOT\_LOANS} & Thousand loans & 0.5\\
+\texttt{TOT\_LOANAMT} & Billion original dollars & 0.05\\
+\texttt{AVE\_AGE\_LOAN} & Months & 0.5\\
+\texttt{PCT\_TENURE\_*} & Percentage points & 0.05\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two volume fields share a name but differ by a factor of one thousand in their units. The stock field records principal at origination \cite[Appendix C]{dict}. The stock's \texttt{VALUE2} age shares use current unpaid principal as weights. Using those shares to distribute original dollars across age bands would mix two distinct measures. No dollar-weighted share enters the calculation.
+
+The intervals in Table~\ref{tab:inputs} treat the display grid as nearest rounding, allowing ties in either direction. The dictionary explicitly describes the mean loan amount rounding. We treat the other half-widths as assumptions and also double all of them. A vintage and its subsequent stock must describe the same underlying set of loans with the same expansion factor. The division exercise additionally holds the geographic label fixed. We do not splice successive public releases. Changes in coverage or in the coding of principal can violate these conditions. Section~\ref{sec:stress} treats increases in vintage counts explicitly.
+
+The calendar age \(h_{vt}\) is the difference between month indices, zero in the origination month. A loan's age as used in a reported statistic may differ by at most \(\delta\) months, with \(\delta=1\) in the baseline. This allowance is in addition to rounding the mean. The four reported age bands end at 48, 84 and 120 months and at infinity. The earliest permissible age of a legacy loan follows from a December 1997 origination. Allowing even older loans to take this youngest age weakens the upper constraint on mean age.
+
+\subsection{A calculation using one national report}\label{sec:line}
+
+The 2021 year-end stock has a reported 50.679 million loans, \$12,219.5 billion of original principal and a mean age of 59 months. Its calendar mean age is thus at most \(60.5\) months under the baseline. Consider the line in dollars
+\[
+ f(h)=316{,}550-1{,}100h .
+\]
+At \(60.5\) months it equals \$250,000. Every legacy loan has \(h\geq288\) and therefore \(f(h)\leq0\). Summing the line over all survivors gives at least \$250,000 per loan. Its weakness is that it sometimes predicts a larger size than the mean of the corresponding vintage.
+
+Let \(m_v\) and \(b_v\) be the displayed mean and count converted to dollars and loans. Write \(z_+=\max(z,0)\). Even if \emph{every} mortgage from an offending vintage survived, the total overstatement for that month is at most
+\[
+ P_v=(b_v+500)\big(f(h_{vt})-(m_v-500)\big)_+ .
+\]
+For December 2018, for instance, \(h=36\), \(f(h)=276{,}950\), \(m_v=249{,}000\) and \(b_v=425{,}000\). The resulting penalty is \$12,105,475,000. Seventy of the 288 observed months have positive penalties. They sum to \$400,453,200,000. Equation~\eqref{eq:elder} now gives, in billions of dollars,
+\begin{align}
+ D_t/10^9
+ &\geq 250{,}000(50{,}678{,}500)/10^9-12{,}219.55-400.4532 \notag\\
+ &=49.6218 .\label{eq:short}
+\end{align}
+This proof uses neither age bands nor prior stocks. The slope is a device for trading off an age constraint against an observed vintage mean. It has no interpretation as a monthly repayment.
+
+\section{Pricing the age information}\label{sec:bound}
+
+A line uses the mean alone. A step at four years also makes use of the number of recent loans. A price at an earlier observation date can make it expensive to place a survivor today in a vintage that had too few loans left then. We now allow all three adjustments together.
+
+\subsection{A count problem}
+
+Use \(z^-\) and \(z^+\) for the lower and upper ends of a reported interval in natural units. For vintage \(v\) take
+\begin{equation}\label{eq:caps}
+ U_v=\min\{n_v^+,\lfloor V_v^+/m_v^-\rfloor\},\qquad
+ a_v=\max\{m_v^-,\lfloor V_v^-/U_v\rfloor_{\mathrm{cent}}\}.
+\end{equation}
+Here \(m_v^\pm\) bound the true origination mean, and the second floor rounds down to cents per loan. Indeed \(n_v\mu_v\leq V_v^+\), \(\mu_v\geq m_v^->0\), and the expanded count is an integer. This proves \(n_v\leq U_v\), hence \(\mu_v\geq a_v\). We use \(a_o=0\), \(U_o=\max_t N_t^+\). This choice and \eqref{eq:elder} make every coefficient conservative. Missing cohorts before 1998 never require a price estimate.
+
+Let \(t\) run over a chosen sequence of reports. For each \(v\) keep only times at or after origination. Require \(0\leq x_{vt}\leq U_v\) and \(x_{vt'}\leq x_{vt}\) for successive eligible reports \(t<t'\). At each date impose
+\begin{equation}\label{eq:mom}
+ N_t^-\leq\sum_v x_{vt}\leq N_t^+,\qquad
+ \sum_v (h_{vt}-H_t^+-\delta)x_{vt}\leq0,
+\end{equation}
+where \(H_t^+\) is the upper end of the reported mean-age interval. Use December 1997 to compute \(h_{ot}\). We omit the reverse age inequality since the actual ages inside the old bucket can be higher.
+
+For each proper, nonempty union \(I=(l,r]\) of consecutive age bands, sum the reported lower and upper shares to get \(s^-_{It},s^+_{It}\). Let \(J^-_{It}\) contain vintages with \(l+\delta<h_{vt}\leq r-\delta\), and \(J^+_{It}\) those with \(l-\delta<h_{vt}\leq r+\delta\). The first interval uses a left endpoint of \(-\infty\). Legacy loans already fall above the last finite cutoff in the first report, even with two months of drift. Use
+\begin{equation}\label{eq:bin}
+ \sum_{v\in J^-_{It}}x_{vt}\leq s^+_{It}\sum_v x_{vt},\qquad
+ \sum_{v\in J^+_{It}}x_{vt}\geq s^-_{It}\sum_v x_{vt}.
+\end{equation}
+At the four-year boundary with one month of drift, a 47-month vintage must be recent, a 49-month vintage may be recent, and a 50-month vintage is already outside. A loan near a boundary need not be assigned to the same side when deriving two different inequalities. This enlarges the set used to obtain the lower bound.
+
+Write \(Mx\leq b\) for \eqref{eq:mom} and \eqref{eq:bin} across all dates. For a nonempty set of target dates \(T\), set
+\[
+ c_{vt}=a_v\Ind_{\{t\in T\}},\qquad A^+=\sum_{t\in T}A_t^+ .
+\]
+Every admissible history then satisfies
+\begin{equation}\label{eq:relax}
+ \sum_{t\in T} D_t\ \geq\ 
+ \min_x\{c^\top x-A^+ : Mx\leq b,\ 
+  U_v\geq x_{v1}\geq\cdots\geq x_{vk_v}\geq0\ \forall v\},
+\end{equation}
+where indices \(1,\ldots,k_v\) are local to the eligible reports of \(v\). In \eqref{eq:relax} the counts may be real. The age of an old loan and the size distribution of loans exiting in a given quarter have both been relaxed. We do not call this minimum a sharp bound on the underlying microdata.
+
+\subsection{One exit choice per vintage}
+
+For any vector \(\lambda\geq0\) of prices on the rows of \(M\), put
+\[
+ d=c+M^\top\lambda,\qquad
+ F_v(d)=\min_{0\leq j\leq k_v}\sum_{i=1}^{j}d_{vi}.
+\]
+A sum with \(j=0\) is zero. These prices can be chosen after inspecting the data. Their validity as accounting inequalities holds for every choice.
+
+\begin{theorem}\label{thm:price}
+For every \(\lambda\geq0\),
+\begin{equation}\label{eq:cert}
+ \sum_{t\in T}D_t\ \geq\ 
+ \mathcal L(\lambda):=-A^+-b^\top\lambda+\sum_v U_v F_v(c+M^\top\lambda).
+\end{equation}
+When the count problem is feasible, the maximum over \(\lambda\) equals the minimum in \eqref{eq:relax}.
+\end{theorem}
+
+\begin{proof}
+On a feasible path, adding \(\lambda^\top(Mx-b)\) to the objective can only reduce it. Once these rows have been priced, different vintages can be minimized separately. Fix a vintage and put \(x_{v,k_v+1}=0\). The masses
+\[
+ U_v-x_{v1},\qquad x_{vj}-x_{v,j+1}\quad(1\leq j\leq k_v)
+\]
+are nonnegative and sum to \(U_v\). A unit in the first mass pays zero. A unit in mass \(j\) pays the sum of the first \(j\) reduced costs. Moving all capacity to its cheapest exit choice costs \(U_vF_v(d)\). This proves the bound. Conversely write the original count problem in these nonnegative masses, retaining the equality of their sum to capacity for each vintage. In the linear programming dual, the unrestricted price of this equality is bounded above by each of the corresponding prefix costs, including zero. Maximizing first over these prices gives \eqref{eq:cert}. The primal is a nonempty compact polytope, so linear programming duality gives equality.
+\end{proof}
+
+For example, a path with reduced costs \(4,-7,2\) has prefix costs \(0,4,-3,-1\). Its minimum cost per unit is \(-3\). If each date were allowed to choose its own survivors without reference to the past, it could buy the middle observation alone at \(-7\). This difference is how historical reports tighten a bound on a single terminal stock.
+
+\subsection{Allowing a vintage to grow again}\label{sec:grow}
+
+Late reporting can make a vintage reappear. Let
+\[
+ R(x)=\sum_v\sum_{i=2}^{k_v}(x_{vi}-x_{v,i-1})_+ .
+\]
+The first eligible report of each vintage is free. This measure counts \emph{net increases} in each vintage between observations. It can miss additions offset by terminations and can count the same loan more than once. For the legacy loans it uses the bucket as a whole.
+
+Give each unit of increase a price \(\kappa\geq0\) in dollars. Define \(F_v^\kappa(d)\) by the following recursion. Begin with \(u_1=0\) and \(w_1=d_{v1}\). The first is the cheapest cost of ending outside the stock and the second the cheapest cost of ending inside it. For subsequent dates set
+\begin{equation}\label{eq:dp}
+ u_i=\min(u_{i-1},w_{i-1}),\qquad
+ w_i=d_{vi}+\min(w_{i-1},u_{i-1}+\kappa).
+\end{equation}
+Take \(F_v^\kappa=\min(u_{k_v},w_{k_v})\).
+
+\begin{theorem}\label{thm:rise}
+Replace \(F_v\) in \eqref{eq:cert} by \(F_v^\kappa\) and denote the result by \(\mathcal L_\kappa(\lambda)\). For any history satisfying the capacity and survey rows, even without monotonicity,
+\begin{equation}\label{eq:rise}
+ \sum_{t\in T}D_t\ \geq\ \mathcal L_\kappa(\lambda)-\kappa R(x).
+\end{equation}
+Maximizing the intercept over \(\lambda\) solves the relaxed count problem with an increase penalty added to its objective. With a feasible budget \(R(x)\leq r\), maximizing \(\mathcal L_\kappa(\lambda)-\kappa r\) over both prices gives the budget-constrained count minimum.
+\end{theorem}
+
+\begin{proof}
+After pricing the survey rows, write a vintage profile as \(x_{vi}/U_v=z_i\in[0,1]\). Draw one auxiliary level \(s\) uniformly from \([0,1]\) and define \(e_i=\Ind_{\{s\leq z_i\}}\). The common level ensures
+\[
+ \E e_i=z_i,\qquad
+ \E (e_i-e_{i-1})_+=(z_i-z_{i-1})_+ .
+\]
+The second equality would generally fail with independent levels. The cost of \(z\), including the penalty, is the average cost of these binary paths. The cheapest binary path therefore attains the continuous minimum. Conditioning on its last bit gives exactly \eqref{eq:dp}. For the two duality statements introduce auxiliary variables \(r_{vi}\geq0\) with \(r_{vi}\geq x_{vi}-x_{v,i-1}\). They can be capped at \(U_v\) without changing either minimum. Price the survey rows and, in the budget problem, the row \(\sum r_{vi}\leq r\). Linear programming duality and the binary-path calculation complete the proof.
+\end{proof}
+
+This form separates computation from verification. The archive records nonnegative integer price numerators on integer rows. Their unit is \(10^{-8}\) cents. The verifier multiplies first, then adds, compares and minimizes integers. No equality from a floating-point solution is needed. Rounding the prices can weaken the resulting inequality but preserves its direction.
+
+\section{Reading a gap in dollars}\label{sec:meaning}
+
+\subsection{From dollar weights to two groups of borrowers}
+
+A positive \(D_t\) may come from modest differences scattered across many vintages. It need not single out the most recent cohort. It does force an ordering of survival at a size threshold within at least one vintage.
+
+\begin{proposition}\label{prop:tail}
+Suppose \(D_t\geq L>0\). Let \(\overline N,\overline A\) bound the stock count and original principal from above, and \(\overline V\) bound total principal at origination over the observed vintages. Then the following conclusions hold.
+\begin{enumerate}
+\item The survivor-weighted mean difference between the initial vintage mean and the mean among that vintage's survivors is at least \(L/\overline N\) for vintages with observed originations.
+\item Some vintage has \(p_{vt}-q_{vt}\geq L/\overline V\). In some vintage there is a split into loans above a size threshold and the rest whose survival rates differ by at least \(L/\overline V\), with the larger loans surviving less often.
+\item In some vintage a threshold with both sides populated gives
+\[
+ p_{\rm high}\ \leq\left(1-\frac{L}{\overline A+L}\right)p_{\rm low},
+ \qquad p_{\rm low}>0 .
+\]
+The thresholds in the last two conclusions may differ.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Divide \eqref{eq:gap} by the total observed-vintage survivor count for the first claim. The second follows initially by averaging with weights \(V_v\). For any vintage, let \(n(z)\) count loans initially larger than \(z\), with survival rate \(p(z)\) in this upper group. Suppressing indices, the dollar survival rate is
+\[
+ q=\frac{\int_0^\infty n(z)p(z)\,dz}{\int_0^\infty n(z)\,dz}.
+\]
+Each loan contributes the length of the interval below its own size. At a threshold with \(p(z)\leq q<p\), the remaining group is nonempty and has survival at least \(p\). This gives the absolute difference.
+
+For the relative result, average \(1-q_{vt}/p_{vt}\) using weights \(V_vp_{vt}\) on vintages with survivors. The average equals
+\[
+ \frac{D_t}{D_t+\sum_{v\geq v_0} A_{vt}}
+ \ \geq\ \frac{L}{L+\overline A}.
+\]
+Select a vintage attaining at least this average and apply the threshold argument again. All the distributions are finite, so a threshold with positive upper-group weight attaining at most the indicated average exists.
+\end{proof}
+
+The result offers an interpretation of a signed bound without assigning a universal small-loan cutoff. One threshold somewhere suffices. A monotone survival curve at all sizes would be a much stronger claim.
+
+\subsection{Why geography changes the question}\label{sec:geography}
+
+If a national panel is the union of its divisions before rounding, denote national origination means by \(\mu_v\) and local means by \(\mu_{gv}\), with \(v\) now indexing months. The exact difference of estimands is
+\begin{equation}\label{eq:geo}
+ D_t^{\rm US}-\sum_g D_{gt}
+ =\sum_v\sum_g x_{gvt}(\mu_v-\mu_{gv}).
+\end{equation}
+A change in the geographic mix of a month can create national selection even with no sorting inside any division. The difference between \emph{lower bounds} on the left-hand quantities does not estimate the right-hand side. Each bound uses its own adverse allocation. In particular, the national and division calculations here stand separately. No independence across divisions is needed to add valid lower bounds.
+
+\subsection{An exchangeability benchmark}\label{sec:variance}
+
+The preceding results are statements about a finite tabulation. To see what additional information a statistical interpretation needs, fix an endpoint and a grouping before examining selection. Suppose that conditional on the vintage sizes, lists of original balances and survivor counts, survivors in each vintage are uniform subsets, independently across vintages. Use \(k_v=n_v/20\) sampled loans, \(j_v=x_{vt}/20\) sampled survivors and within-vintage variance \(s_v^2\) with divisor \(k_v-1\), interpreted as zero for a singleton. This is a hypothetical random allocation of the observed balances to survival outcomes, distinct from the agency's sampling design.
+
+The gap has conditional expectation zero. For each vintage a sampled loan has inclusion probability \(j_v/k_v\), and two distinct loans have joint inclusion probability \(j_v(j_v-1)/(k_v(k_v-1))\). Expanding the variance of the sum of centered balances and using the zero sum of those balances gives
+\begin{equation}\label{eq:var}
+ \operatorname{Var}(D_t)
+ =20^2\sum_v j_v(1-j_v/k_v)s_v^2
+ \ \leq\ 20\,\overline N\,\sigma^2=:W
+\end{equation}
+if the survivor-count weighted average of \(s_v^2\) is at most \(\sigma^2\). The common expansion of twenty appears twice in the equality. Treating the expanded count as independent observations would substantially overstate precision.
+
+For a positive boundary \(L\), the probability that an accounting certificate reaches \(L\) is at most \(W/(W+L^2)\). Indeed any such certificate implies \(D_t\geq L\). Apply the second-moment bound to \((D_t+W/L)^2\) at \((L+W/L)^2\). For this randomization argument one may use as \(\overline N\) the fixed count bound from the tabulation, since counts are held fixed. The bound needs no estimate of the unobserved survivor allocation. It does require a dispersion restriction. The published rows we use provide no estimate of \(\sigma\).
+
+\section{The end of 2021}\label{sec:evidence}
+
+Table~\ref{tab:main} compares three information sets at a common endpoint. The smallest uses only the final stock and all origination months to date. The next uses every December report from 2013. The largest uses every quarter from March 2013. Earlier stock reports supply count and age restrictions. Original principal enters the objective only on the target dates. Replacing a single endpoint by the eight quarters of 2020--21 gives a second exercise in which one allocation must work for all eight.
+
+\begin{table}[ht]
+\centering
+\caption{Lower bounds on original size selection, billions of dollars}\label{tab:main}
+\begin{tabular}{lrrrr}
+\toprule
+ & Final only & Decembers & Quarters & Eight-date mean\\
+\midrule
+National months & 226.81 & 253.09 & 271.26 & 219.05\\
+\addlinespace
+East North Central & 13.28 & 18.34 & 20.12 & 14.05\\
+East South Central & $-8.86$ & $-7.58$ & $-6.82$ & $-6.03$\\
+Middle Atlantic & $-23.48$ & $-19.21$ & $-16.37$ & $-14.90$\\
+Mountain & 2.07 & 2.35 & 5.93 & 9.72\\
+New England & 9.16 & 10.11 & 10.97 & 10.25\\
+Pacific & 16.84 & 17.38 & 21.26 & 27.13\\
+South Atlantic & $-31.67$ & $-20.08$ & $-17.42$ & $-16.43$\\
+West North Central & 3.91 & 5.65 & 6.04 & 1.74\\
+West South Central & 14.30 & 15.42 & 17.04 & 10.57\\
+\midrule
+Nine divisions, net & $-4.43$ & 22.43 & 40.79 & 36.16\\
+Sum of positive parts & 59.57 & 69.28 & 81.38 & 73.50\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{.96\linewidth}
+\small
+The first three numerical columns target December 2021. The last averages eight quarter-end gaps using all quarterly count rows up to December 2021. Repeated stocks are averaged, never interpreted as a flow of unique loans. Each entry is rounded down to two decimals after aggregation. The last row bounds \(\sum_g(D_g)_+\), or its analogue for group averages.
+\end{minipage}
+\end{table}
+
+At the national level, adding the full vintage and age constraints to \eqref{eq:short} gives at least \$226.81 billion at the final date alone. Prior quarters lift the bound to \$271.26 billion.\par
+
+\noindent That is at least \$5,352 per observed-vintage survivor even when legacy loans are included in the denominator. By Proposition~\ref{prop:tail}, some upper size group within a month survived at a rate at least 2.17 percent lower than the smaller loans in the same month, in relative terms. A separate absolute ordering exceeds 0.55 percentage points.
+
+The division calculation illustrates why timing matters. In the South Atlantic, earlier reports raise a negative lower bound by more than \$14 billion. For the nine divisions together, the final cross-section gives a negative bound, though six divisions are already positive. The extra headcount restrictions from earlier Decembers make the \emph{net} positive. The quarterly net implies at least \$804 per observed-vintage survivor using the sum of the nine upper counts. No step replaces a negative division contribution by zero in computing that net. A negative certificate is silent about the sign of the underlying gap.
+
+With the conditional model of Section~\ref{sec:variance}, a dispersion ceiling of \$250,000 would give one-sided probability bounds below 0.00087 nationally and 0.0367 for the division sum at this fixed endpoint. At \$500,000 these bounds increase to 0.00344 and 0.1322. The five-percent dispersion thresholds are about \$1.95 million and \$294,000 respectively, obtained by setting \(W=L^2/19\) in \eqref{eq:var}. The wider search across dates below is exploratory. These sensitivity calculations give no search-adjusted significance claim.
+
+\subsection{What other years reveal}
+
+Figure~\ref{fig:endpoint} holds the reporting frequency at December only. Each point uses all year-end counts available by that date. The national calculation crosses zero in 2020 and stays above it through 2022. Only the 2021 bound is positive after allowing separate division means. Such a pattern can arise because the composition of a stock changes or because its age margins become more informative. Negative values elsewhere do not date the beginning or the end of a selection episode.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=.0102cm]
+\foreach \y in {-400,-300,-200,-100,0,100,200,300}{
+ \draw[black!25] (0,\y)--(12,\y);
+ \node[left] at (-.08,\y) {\small \(\y\)};
+}
+\draw[thin] (0,0)--(12,0);
+\foreach \x in {0,2,4,6,8,10,12}{
+ \node[below] at (\x,-408){\small \the\numexpr2013+\x\relax};
+}
+\draw[thick] plot[mark=*,mark size=1.9pt] coordinates {
+(0,-191.919)(1,-109.133)(2,-151.553)(3,-64.425)(4,-38.618)
+(5,-173.057)(6,-139.453)(7,157.528)(8,253.091)(9,103.281)
+(10,-64.564)(11,-165.908)(12,-236.325)};
+\draw[thick,densely dashed] plot[mark=square*,mark options={solid,fill=white,draw=black},mark size=2.4pt] coordinates {
+(0,-319.076)(1,-202.944)(2,-260.460)(3,-183.529)(4,-159.434)
+(5,-293.953)(6,-271.569)(7,-4.135)(8,22.431)(9,-173.979)
+(10,-301.344)(11,-369.936)(12,-376.631)};
+\node[anchor=west] at (8.6,250){\small National months};
+\node[fill=white,inner sep=1pt] at (3,-354){\small Division sum};
+\draw (3,-332)--(3,-196);
+\end{tikzpicture}
+\caption{Lower bounds by terminal year, in billions of dollars. The dashed line sums nine bounds based on division-specific months. Each point uses no later observation.}\label{fig:endpoint}
+\end{figure}
+
+\section{Sensitivity to measurement}\label{sec:stress}
+
+\subsection{Age and precision}
+
+The most consequential assumption is the precision of the age information. With the one-month allowance, the division sum is \$40.79 billion. At two months that particular sign certificate disappears, although the six positive division bounds still sum to more than \$31.60 billion. Doubling the reporting intervals has a similar effect. Pooling the country gives a positive result in all three cases, but answers the different question in \eqref{eq:geo}.
+
+\begin{table}[ht]
+\centering
+\caption{Alternative December 2021 certificates, billions of dollars}\label{tab:stress}
+\begin{tabular}{lrrr}
+\toprule
+Quarterly reports & National & Division net & Positive parts\\
+\midrule
+Calendar age exact & 379.77 & 141.59 & 145.65\\
+One month of drift & 271.26 & 40.79 & 81.38\\
+Two months of drift & 180.68 & $-47.02$ & 31.60\\
+Double rounding widths & 220.51 & $-25.46$ & 41.04\\
+\midrule
+December reports & & &\\
+\midrule
+Baseline & 253.09 & 22.43 & 69.28\\
+Omit age bands & 70.54 & $-183.32$ & 4.05\\
+Omit mean age & $-977.91$ & $-1125.96$ & 0.00\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:stress} also shows why the two age margins work together. The oldest band treats an eleven-year loan like a thirty-year loan. Mean age charges for the extra months. Used alone, the mean allows very young loans to offset very old ones.
+
+\subsection{How much re-entry could erase the local result?}
+
+Keep the quarterly rows and the baseline drift. Sum \eqref{eq:rise} using the same price per increase in all divisions and denote the total number of upward count units by \(R\). One certified inequality in dollars is
+\begin{equation}\label{eq:fee}
+ \sum_g D_g\ \geq\ 13{,}184{,}864{,}000-7{,}500R .
+\end{equation}
+Thus even one million extra count units leave a positive gap. The full-precision calculation requires at least 1,757,982 units for a nonpositive division sum. The published sample convention would round this up further to a multiple of twenty. This is a necessary condition on a proposed explanation. We have no observation of the actual number of upward corrections. Even a very large \(R\) would leave the national single-date result untouched, provided vintage capacities and the remaining reporting assumptions still hold.
+
+\begin{table}[ht]
+\centering
+\caption{Charging increases to the division sum}\label{tab:prices}
+\begin{tabular}{rrr}
+\toprule
+Price per unit (\$) & Intercept (billions) & Necessary units if net \(\leq0\)\\
+\midrule
+2,500 & 2.7906 & 1,116,252\\
+5,000 & 8.4795 & 1,695,920\\
+7,500 & 13.1848 & 1,757,982\\
+10,000 & 17.4747 & 1,747,474\\
+15,000 & 24.1049 & 1,607,000\\
+20,000 & 28.6896 & 1,434,482\\
+30,000 & 34.7775 & 1,159,254\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{.95\linewidth}\small
+Each row gives a valid line for all \(R\). Intercepts are displayed rounded down. The last column uses integer numerators before rounding. The largest of the seven necessary counts is a lower bound on the required movement. We make no claim of a smallest feasible correction.
+\end{minipage}
+\end{table}
+
+\section{The same reports, opposite exit patterns}\label{sec:witness}
+
+One might be tempted to attribute the positive 2021 gap to large loans leaving during 2020 and 2021. Two positive lower bounds cannot be differenced to establish this. To see the difficulty without relying on a loose inequality, consider two synthetic populations of loans. Both fit the \emph{entire} national panel used here, including the stock amounts in the quarters that did not enter the objective. Every loan has a fixed size in cents, an origination month and at most one exit.
+
+\begin{proposition}\label{prop:nonid}
+For the specified national rows, with nearest rounding and exact calendar ages, there exist two sample histories with the same loans at origination in every month, no legacy loans and no increases after entry. In one history \(D_{\rm 2021Q4}-D_{\rm 2019Q4}\) is below \(-\$81\) billion. In the other it exceeds \$723 billion. In each month every original loan is between 0.49 and 1.51 times that month's mean.
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\caption{July 2016 loans in the national constructions, before expansion}\label{tab:july}
+\begin{tabular}{lrrr}
+\toprule
+Initial size & Both, 2019 Q4 & A, 2021 Q4 & B, 2021 Q4\\
+\midrule
+\$123,096.56 & 16,700 & 4,173 & 16,700\\
+\$369,289.67 & 16,700 & 10,648 & 729\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:july} isolates a single month. Under A, more than twelve thousand of its small loans exit during 2020--21. Under B, every one of the small loans remains. This freedom in one month is useful only if the other months can accommodate the difference at all 52 observation dates.
+
+\begin{proof}[Construction and verification]
+The finite witnesses are in \texttt{results/histories.json} in the \rep. The following describes their decoding and the exact checks. Index the months from January 1998. In each month choose an expanded count \(q\) in steps of twenty in the count interval, trying values closest to the published center first, smaller first in a tie. The top half-unit tie is excluded. Intersect the volume interval with \(q\) times the interval for the mean. In cents let the intersection be \([l,u]\). Use the first count for which \(u-l>2q\). Clip the published volume to \([l+q,u-q]\) and call the result \(V\).
+Put \(k=q/20,\ r=\lfloor k/2\rfloor\). Assign \(r\) records the low price \(w_L\), and \(k-r\) the high price \(w_H\), where
+\[
+ w_L=\operatorname{round}\left(\frac{V}{2q}\right),
+ \qquad
+ w_H=\operatorname{round}\left(\frac{V-20r w_L}{20(k-r)}\right)
+\]
+in cents with half ties up. Use the actual mean of these two groups in computing \(D_t\). The joint origination checks and size limits are verified on these final integer prices. Both histories use this same book.
+
+A row of the witness at date \(t\) consists of successive pairs of sampled survivor counts for the low and high types of each eligible month. Check nonnegativity, the initial cap and an entrywise weak decrease from the preceding report for each existing pair. These inequalities alone realize identities through time. Number the loans once within each type and retain the first \(j\) whenever its count says \(j\). There is never a return after exit.
+
+For each date check the expanded count and the sum of original principal against Table~\ref{tab:inputs}. For a sample count \(k_t\), age sum \(J_t\), displayed mean \(H_t\), age-band count \(k_{bt}\) and share \(s_{bt}\) in fractions, the remaining checks are
+\[
+ 2|J_t-H_t k_t|<k_t,\qquad
+ 2000|k_{bt}-s_{bt}k_t|<k_t .
+\]
+For example, the two 2021 year-end counts after expansion are 50,678,880 and 50,679,100. The original principal totals in billions are 12,219.533 and 12,219.479 to three decimals. Both means of age, about 59.48 and 58.52 months, round to 59. All checks are performed before rounding any displayed examples. The integer comparisons and the rational evaluations of \eqref{eq:gap} are implemented in \texttt{code/witness.py} with the \texttt{--audit} option. Applied to the two national arrays they give the first two rows of Table~\ref{tab:examples}, proving the claim.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Gaps in feasible histories, billions of dollars}\label{tab:examples}
+\begin{tabular}{lrrrr}
+\toprule
+Inputs fitted & 2019 Q4 & 2021 Q4 & 2025 Q4 & Change in 2020--21\\
+\midrule
+National A & 802.17 & 720.87 & 322.32 & $-81.30$\\
+National B & 485.63 & 1209.35 & 531.93 & 723.72\\
+Divisions A & 682.53 & 519.28 & 281.58 & $-163.24$\\
+Divisions B & 334.06 & 1024.15 & 470.35 & 690.09\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The last two rows repeat the exercise within the nine separate division panels and then sum. Each A and B pair shares a single initial book within its panel. The national construction matches the national rows. The division constructions match their own rows. Joint consistency of the national and local counterexamples with each other, or with further unexamined series such as loan term and interest rate, is an additional restriction outside this claim.
+
+To find the arrays we first allow divisible counts for both sizes. We minimize and maximize the change in \eqref{eq:gap} with a common cap, persistence for each type, and narrow margins inside the stock intervals. Rounding the entire path of a type using a common offset preserves the date order. Small corrections for the stock volume use available room between adjacent counts. The linear program and this rounding procedure help find examples. The proof uses only the final integer arrays. Their pronounced differences are deliberately adverse allocations, not estimates of typical borrower histories.
+
+\section{What the public release settles}\label{sec:conclusion}
+
+Even a reader willing to grant each origination month an arbitrary survival rate has to account for a shortfall in the original dollars of surviving mortgages in the 2021 national stock. A line in age suffices to detect it. Requiring the same test inside geographic divisions makes earlier observations especially valuable. Under the baseline margins they deliver a positive net lower bound where a single-date calculation has none.
+
+To study a particular refinancing window, one would want the missing survivor counts by origination month at \emph{both} ends of the window, together with separate information on the old tail. Those counts would remove the main allocation problem in the change of the gap. Distinguishing refinancing from other exits would still require termination information. These are distinct data requirements. The opposite histories show exactly why a conclusion about the stock should stop short of a claim about the wave that produced it.
+
+\subsection*{Reproducing the results}
+Three short checks in the \rep{} require only the Python standard library. The file \texttt{line.py} sums the 70 positive penalties in Section~\ref{sec:line}. The verifier \texttt{verify.py} checks the survey prices for all reported designs and compares the two-state recursion with exhaustive enumeration on 5,460 small cases. Finally, \texttt{witness.py} in audit mode reconstructs the two sizes of each vintage and checks every stock row in both histories. The paper uses two source archives, one for each frequency. Their digests and the numerical extracts are frozen with the programs because later releases can replace the files at the same addresses.
+
+\Needspace{10\baselineskip}
+\section*{Acknowledgment}
+Zirun Nie initiated this series of studies using reproducible public financial data. Astra, an OpenAI Codex assistant, proposed the mortgage question, reviewed prior work, developed the bounds and counterexamples, assembled the extracts, wrote and ran the programs, checked the calculations and drafted the paper. The distinction between a stock and the timing of its exits motivated the two loan histories.
+
+\noindent Data are from public aggregate releases. FHFA and NMDB are federally registered trademarks of the Federal Housing Finance Agency. This independent study has no agency affiliation or endorsement.
+
+\newpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{fannie}
+B. Bednarek, J. Begley, D. Doshi, M. Palim and N. Sapirie.
+\href{https://www.fanniemae.com/media/document/pdf/low-balance-lending-economics-spec-pay-up.pdf}{Low Balance Lending Economics: The Role of the Spec Pay-up}.
+Fannie Mae working paper, December 2023, especially pp.~3--4.
+
+\bibitem{berger}
+D. Berger, K. Milbradt, F. Tourre and J. Vavra.
+\href{https://doi.org/10.1257/aer.20181857}{Mortgage Prepayment and Path-Dependent Effects of Monetary Policy}.
+\emph{American Economic Review} \textbf{111} (2021), 2829--2878.
+
+\bibitem{brevoort}
+K. P. Brevoort.
+\href{https://doi.org/10.2139/ssrn.4163151}{Do Low Mortgage Balances Limit Refinancing Opportunities?}
+Working paper, July 14, 2022.
+
+\bibitem{fhfa}
+Federal Housing Finance Agency.
+\href{https://www.fhfa.gov/data/nmdb}{National Mortgage Database Aggregate Statistics}, September 30, 2026 release.
+\href{https://www.fhfa.gov/document/d/nmdb/nmdb-new-mortgage-statistics-national-census-areas-monthly.zip}{Monthly originations} and
+\href{https://www.fhfa.gov/document/d/nmdb/nmdb-outstanding-mortgage-statistics-national-census-areas-quarterly.zip}{quarterly outstanding loans}, national and Census areas, retrieved December 18, 2026.
+
+\bibitem{dict}
+Federal Housing Finance Agency.
+\href{https://www.fhfa.gov/document/d/nmdb/nmdb-aggregate-statistics-data-dictionary-technical-notes-2026q1.pdf}{National Mortgage Database Aggregate Mortgage Statistics Data Dictionary and Technical Notes}.
+Data fields and sampling, pp.~3--6, and Appendices B and C, pp.~11--14.
+
+\bibitem{sadhwani}
+A. Sadhwani, K. Giesecke and J. Sirignano.
+\href{https://doi.org/10.1093/jjfinec/nbaa025}{Deep Learning for Mortgage Risk}.
+\emph{Journal of Financial Econometrics} \textbf{19} (2021), 313--368.
+
+\bibitem{torg}
+A. Torgovitsky.
+\href{https://doi.org/10.3982/QE634}{Partial Identification by Extending Subdistributions}.
+\emph{Quantitative Economics} \textbf{10} (2019), 105--144.
+\end{thebibliography}
+\end{document}
